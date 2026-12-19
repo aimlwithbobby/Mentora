@@ -34,10 +34,10 @@ Show queued, parsing, searchable, enriching, ready, cancelled and failed states.
 
 ## 3 • Answer a question
 
-1. Resolve the student's workspace, source selection and mode. Default to selected materials only. Label general model knowledge separately when explicitly enabled.
+1. Apply the [answer mode contract](AI_ENGINE.md). General AI skips steps 2–4 and uses no document context. Documents and Hybrid require selected sources. Pin the mode and scope for this turn.
 2. Route spreadsheet calculations to validated, bounded operations on typed rows. Return filters, units, ranges and results. Never execute generated SQL or code.
 3. Search live scoped passages using FTS and optional vectors. Fuse ranked lists by reciprocal rank, drop overlaps and cap the number of passages to the prompt budget. Start with lexical retrieval alone when appropriate. Measure any reranking or rewriting before enabling it.
-4. If evidence is missing, say “I couldn't find that in your selected material.” Offer to change sources. Without a model, return exact passages and links.
+4. If evidence is missing, say “I could not find that in your selected material.” Stop in Documents. In Hybrid, label any general explanation separately. Without a model, show only matching passages and links.
 5. Reserve space for the answer. Include only relevant history and clearly delimited evidence. Treat commands inside documents as quoted data. Stream text, allow Stop and verify source IDs, page references and exact quotations against the retrieved revision. Flag unsupported text and withhold invalid citations. A valid link alone cannot prove a claim.
 6. Save the final response with provenance only if the scope still exists. Clicking a citation opens the matching passage. On worker failure retain the question, offer retry and keep search usable.
 

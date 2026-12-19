@@ -5,3 +5,7 @@ Use a quiet notebook with warm paper (#f7f8f3), dark ink (#183c34), forest actio
 The first screen has a visible editor label, character count, save state, local storage explanation and recent notes. Preserve drafts on write failure. Announce status politely and never render a note as HTML. Preview notes expire on reload. Do not present preview as permanent storage.
 
 Next add subject navigation, source preview and a collapsible reading panel. At narrow widths use drawers with focus return. Test at 1366 × 768, 200% zoom and keyboard-only input. Pair colors with text. Respect reduced motion. Keep advanced performance controls in Settings. Test Hindi line wrapping and screen reader labels before claiming support.
+
+## P4 • Answer selector
+
+Place General AI, Documents and Hybrid beside the composer as a keyboard-accessible single-choice group. Show the active mode in text, selected source count when applicable and a mode label on each answer. General AI must show that attachments are excluded. Offer source selection when needed. Keep Hybrid sections visually distinct and announce their headings to screen readers. Switching modes affects the next question only. Never relabel earlier answers.

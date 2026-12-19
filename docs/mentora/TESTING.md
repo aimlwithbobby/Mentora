@@ -46,3 +46,16 @@ Quality failures and exclusions:
 Files changed and rollback rehearsal:
 Outstanding risks, decision and next action:
 ~~~
+
+## P4 • Offline mode acceptance tests
+
+Run disconnected with synthetic fixtures. All cases are pending until implemented and exercised.
+
+| Case | Action | Required result |
+|---|---|---|
+| General AI | With no uploads, ask about recursion and then art history. Repeat with A attached. | Both fields are allowed. Confirm zero document retrieval calls and no document content in the prompt or citations. |
+| Documents | Select only A. Ask for the tile count, then ask for the capital of France. | Cite A for 17. Report missing support for the capital even if the model knows it. |
+| Hybrid | Ask for the count and a new analogy. Repeat the capital question. | Separate cited evidence from the analogy. For the second question show the evidence gap and label any general answer separately. |
+| Source selection | Clear all sources in each document-aware mode. | Prompt for sources without silently switching to General AI. |
+| Isolation | Switch Documents → General AI → Hybrid with B only. Restart and inspect history. | No A text leaks into later prompts or cached replies. Original mode labels and citations survive. |
+| Missing model | Unload the model and prevent loading. Try all three modes. | Offer local setup or passage search as appropriate. No fabricated answer or network call. |

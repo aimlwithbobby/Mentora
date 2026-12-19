@@ -4,6 +4,14 @@
 
 Mentora is an open-source study workspace for Windows laptops. We are building it from scratch in [desktop/](desktop/README.md). The first development build is a notebook. Textbook search, verifiable citations and hardware-aware local tutoring are planned. There is no Mentora installer yet.
 
+## Planned offline tutor modes
+
+- **General AI** answers questions across subjects using the local model without requiring files.
+- **Documents** answers only from selected materials and links to supporting passages.
+- **Hybrid** separates cited textbook evidence from additional model explanations.
+
+These modes are [planned for Phase 4](docs/mentora/AI_ENGINE.md). The current build is an offline notebook.
+
 ## Try the notebook
 
 For an existing Windows development build, open desktop/src-tauri/target/debug/Mentora.exe. The desktop notebook saves notes locally. Only the latest 20 are shown. Editing and deletion are planned for P1.

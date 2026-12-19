@@ -65,3 +65,7 @@ Start empty. For future Mentora schema changes test an interrupted upgrade on sy
 ## Trust boundaries
 
 Bundle UI assets and restrict webview permissions. Sanitize rendered Markdown and previews. Disable active HTML, remote fetches, macros and arbitrary shell execution. Bound file size, decompressed bytes, pages, parsing time and RAM. Isolate risky converters. Never execute document or model instructions as commands. Keep document text out of default diagnostics. Downloads require explicit consent and trusted provenance. Local storage alone does not guarantee encryption.
+
+## P4 • Enforce answer mode before retrieval
+
+Validate the requested mode in Rust. Reject unknown values. General AI bypasses document and embedding services. Documents and Hybrid check source permissions before retrieval. Snapshot the mode, workspace and selected revisions per request. Partition prompts, caches and follow-up history by that scope. Keep evidence and model explanations distinct in streaming events, stored messages and exports. Recheck live sources before showing citations. Follow the [engine contract](AI_ENGINE.md).
