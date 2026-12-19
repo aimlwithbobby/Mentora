@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+body { background:#f7f8f3; color:#183c34; font: 1rem/1.55 "Segoe UI", sans-serif; }
+header { padding: 1rem 5%; border-bottom:1px solid #d7ded5; }
+header strong { font-size:1.2rem; letter-spacing:-.045em; }
+header span, small, p { color:#526760; }
+header span { font-size:.85rem; }
+main { width:min(90%, 43rem); margin:clamp(2rem,7vh,6rem) auto; }
+.eyebrow { font-size:.73rem; letter-spacing:.18em; font-weight:700; }
+h1 { font:normal clamp(2rem,6vw,3.25rem)/1.2 Georgia,serif; letter-spacing:-.04em; margin:.5rem 0; }
+form,article { border:1px solid #d5ded6; border-radius:1rem; padding:1.25rem; background:white; margin-top:1.5rem; }
+label,h2 { font-weight:600; }
+textarea { display:block; width:100%; margin:.65rem 0; padding:.4rem; resize:vertical; min-height:6rem; }
+button { color:white; background:#185545; border-radius:.65rem; padding:.65rem 1rem; font-weight:600; cursor:pointer; }
+button:disabled { background:#e6ece6; color:#53655d; cursor:default; }
+:focus-visible { outline:3px solid #ae6017; outline-offset:3px; }
+[role=status] { min-height:2.5rem; padding-top:.5rem; }
+h2 { font-size:1.2rem; margin-bottom:.5rem; }
+article { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:.8rem; }
