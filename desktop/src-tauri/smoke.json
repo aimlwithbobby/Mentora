@@ -1,0 +1,4 @@
+{
+  "identifier": "org.mentora.smoketest",
+  "app": { "windows": [{ "title": "Mentora smoke test", "visible": false }] }
+}
