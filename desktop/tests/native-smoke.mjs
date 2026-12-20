@@ -1,7 +1,7 @@
 // Build the dedicated test executable first. Never pass a normal user executable.
 import { chromium, expect } from "@playwright/test";
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
@@ -36,6 +36,8 @@ async function run(step) {
     if (id !== "org.mentora.smoketest") throw Error("Expected isolated test build");
     await expect(page.getByText("On this device")).toBeAttached();
     const click = name => page.getByRole("button",{name,exact:true}).click();
+    page.setDefaultTimeout(10000);
+    await context.setOffline(true);
     const heading = page.locator("h1");
     const notes = page.locator("article p");
     const search = page.getByLabel("Search notes");
@@ -61,9 +63,11 @@ async function run(step) {
       await compact.check();
       await expect(page.locator(".compact")).toBeAttached();
       await expect(page.getByText("Page 1 of 3")).toBeAttached();
+      await checkDocuments(page,step);
     } else {
       await expect(heading).toHaveText(subject);
       await expect(compact).toBeChecked();
+      await checkDocuments(page,step);
       if (step===2) {
         await click("Next");
         await expect(page.getByText("Page 2 of 3")).toBeAttached();
@@ -105,4 +109,64 @@ async function run(step) {
 await run(1);
 await run(2);
 await run(3);
-console.log("Day 2 native workspace passed across three launches.");
+console.log("Day 3 native library and notebook passed across three launches.");
+async function checkDocuments(page,step){
+ const click = name => page.getByRole("button",{name,exact:true}).click();
+ await click("Documents");
+ const library=page.getByRole("region",{name:"Document library"});
+ const picker=page.locator('input[type="file"]');
+ const query=page.getByLabel("Search documents");
+ const pdf=await readFile("src-tauri/fixtures/lesson.pdf.fixture");
+ const card=name=>library.locator("article").filter({hasText:name});
+ async function upload(name,buffer){
+   await expect(page.getByRole("button",{name:"+ Import document"})).toBeEnabled();
+   await picker.setInputFiles({name,mimeType:"application/octet-stream",buffer});
+   await expect(card(name)).toContainText("Ready",{timeout:10000});
+ }
+ if(step===1){
+   const original=join(profile,"cancel.txt");
+   const contents="Sunflower cancellation fixture\n\n".repeat(19000);
+   await writeFile(original,contents);
+   await picker.setInputFiles(original);
+   await click("Cancel import");
+   await expect(card("cancel.txt")).toHaveCount(0);
+   expect(await readFile(original,"utf8")).toBe(contents);
+   await query.fill("Sunflower");
+   await expect(library).toContainText("No matching passages");
+   await click("Clear search");
+   await upload("Lesson.pdf",pdf);
+   await upload("Workbook.docx",await readFile("src-tauri/fixtures/lesson.docx.fixture"));
+   await upload("Revision.md",Buffer.from("# Revision\n\nOrchid learns"));
+   await upload("विज्ञान.txt",Buffer.from("Orchid सूर्य"));
+   await picker.setInputFiles({name:"Duplicate.pdf",mimeType:"application/pdf",buffer:pdf});
+   await expect(library.getByRole("alert")).toContainText("already exists");
+   await query.fill("orchid");
+   await expect(library.locator("article")).toHaveCount(4);
+   await card("Lesson.pdf").getByText("View source").click();
+   const reader=page.getByRole("dialog",{name:"Extracted text"});
+   await expect(reader).toContainText("Page 2");
+   await expect(reader).toContainText("photosynthesis");
+   await click("Previous passage");
+   await expect(reader).toContainText("Introduction");
+   await click("Close");
+ }else if(step===2){
+   await expect(card("Lesson.pdf")).toContainText("Ready");
+   await card("Lesson.pdf").getByText("Remove").click();
+   await click("Cancel");
+   await card("Lesson.pdf").getByText("Remove").click();
+   await click("Remove document");
+   await expect(card("Lesson.pdf")).toHaveCount(0);
+   await query.fill("photosynthesis");
+   await expect(library).toContainText("No matching passages");
+ }else{
+   await expect(card("Workbook.docx")).toContainText("Ready");
+   await expect(card("cancel.txt")).toHaveCount(0);
+   await expect(card("Lesson.pdf")).toHaveCount(0);
+   await upload("Lesson.pdf",pdf);
+   await card("Lesson.pdf").getByText("Search file").click();
+   await query.fill("orchid");
+   await expect(library.locator("article")).toHaveCount(1);
+   await expect(library.locator("article")).toContainText("Page 2");
+ }
+ await click("Notes");
+}
