@@ -1,14 +1,14 @@
 // Build the dedicated test executable first. Never pass a normal user executable.
 import { chromium, expect } from "@playwright/test";
 import { spawn } from "node:child_process";
-import { mkdtemp } from "node:fs/promises";
+import { mkdtemp, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 
 const marker = "Orchid-742 " + Date.now();
 const profile = await mkdtemp(join(tmpdir(), "mentora-smoke-"));
-async function run(write) {
+async function run(step) {
   const port = 20000 + Math.floor(Math.random() * 20000);
   const child = spawn("src-tauri/target/debug/Mentora.exe", [], {
     windowsHide: true,
@@ -35,19 +35,74 @@ async function run(write) {
     const id = await page.evaluate(() => window.__TAURI_INTERNALS__.invoke("plugin:app|identifier"));
     if (id !== "org.mentora.smoketest") throw Error("Expected isolated test build");
     await expect(page.getByText("On this device")).toBeAttached();
-    if (write) {
+    const click = name => page.getByRole("button",{name,exact:true}).click();
+    const heading = page.locator("h1");
+    const notes = page.locator("article p");
+    const search = page.getByLabel("Search notes");
+    const subject = "Physics " + marker;
+    const compact = page.getByRole("checkbox");
+    if (step === 1) {
+      await click("+ New subject");
+      await page.getByLabel("Subject name").fill(marker);
+      await click("Create subject");
+      await expect(heading).toHaveText(marker);
+      await click("Rename");
+      await page.getByLabel("Subject name").fill(subject);
+      await click("Save name");
+      await expect(heading).toHaveText(subject);
       await page.getByLabel("New note").fill(marker);
-      await page.getByRole("button", {name:"Save note"}).click();
-      await expect(page.getByRole("status")).toHaveText("Saved on this device.");
+      await click("Save note");
+      await expect(notes).toHaveText(marker);
+      await page.evaluate(async () => {
+        const run = action => window.__TAURI_INTERNALS__.invoke("workspace",{action,query:"",page:0});
+        const {active} = await run({kind:"read"});
+        for(let i=2;i<=25;i++) await run({kind:"save",subject:active,id:null,body:"Lesson "+i});
+      });
+      await compact.check();
+      await expect(page.locator(".compact")).toBeAttached();
+      await expect(page.getByText("Page 1 of 3")).toBeAttached();
+    } else {
+      await expect(heading).toHaveText(subject);
+      await expect(compact).toBeChecked();
+      if (step===2) {
+        await click("Next");
+        await expect(page.getByText("Page 2 of 3")).toBeAttached();
+        await click("Next");
+        await expect(notes.last()).toHaveText(marker);
+        await search.fill(marker);
+        await expect(notes).toHaveCount(1);
+        await click("Edit");
+        await page.getByLabel("Edit note").fill("Revised "+marker);
+        await click("Save changes");
+        await expect(page.getByRole("status")).toHaveText("Changes saved.");
+        await search.fill("Revised");
+        await expect(notes).toHaveText(["Revised "+marker]);
+        await click("Export subject ↓");
+        const status = page.getByRole("status");
+        await expect(status).toContainText("Exported all");
+        const text = await readFile((await status.innerText()).split("notes to ")[1],"utf8");
+        expect(text).toContain("Lesson 25");
+        expect(text).toContain("Revised "+marker);
+        await click("Delete");
+        await click("Delete permanently");
+        await expect(page.getByText("No matching notes. Try another phrase.")).toBeAttached();
+      } else {
+        await search.fill(marker);
+        await expect(page.getByText("No matching notes. Try another phrase.")).toBeAttached();
+        await click("Delete subject");
+        await expect(page.locator("dialog")).toContainText("24 notes");
+        await click("Delete permanently");
+        await expect(heading).not.toHaveText(subject);
+        await compact.uncheck();
+      }
     }
-    await expect(page.locator("article").first()).toHaveText(marker);
   } finally {
     if (browser) await browser.close();
     if (child.exitCode === null) child.kill();
     await delay(2000);
   }
 }
-await run(true);
-await run(false);
-console.log("Native note survived process restart.");
-
+await run(1);
+await run(2);
+await run(3);
+console.log("Day 2 native workspace passed across three launches.");
