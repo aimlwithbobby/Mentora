@@ -4,7 +4,7 @@ Use a quiet notebook with warm paper (#f7f8f3), dark ink (#183c34), forest actio
 
 The first screen has a visible editor label, character count, save state, local storage explanation and recent notes. Preserve drafts on write failure. Announce status politely and never render a note as HTML. Preview notes expire on reload. Do not present preview as permanent storage.
 
-Next add subject navigation, source preview and a collapsible reading panel. At narrow widths use drawers with focus return. Test at 1366 × 768, 200% zoom and keyboard-only input. Pair colors with text. Respect reduced motion. Keep advanced performance controls in Settings. Test Hindi line wrapping and screen reader labels before claiming support.
+The sidebar shows subjects and counts. Below 701px the navigation becomes a horizontal list. Editing uses the composer. Deletion uses a confirmation dialog. Compact notes reduces spacing and persists on desktop. Next add source preview and a collapsible reading panel. At narrow widths use drawers with focus return. Test at 1366 × 768, 200% zoom and keyboard-only input. Pair colors with text. Respect reduced motion. Keep advanced performance controls in Settings. Test Hindi line wrapping and screen reader labels before claiming support.
 
 ## P4 • Answer selector
 

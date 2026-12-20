@@ -1,6 +1,6 @@
 # Mentora • Privacy and safety
 
-Day 1 is intended for synthetic notes on a trusted Windows account. SQLite content is plain local text. Anyone with the account's file access can read it. No user authentication, secure erasure or at-rest encryption is claimed.
+Use a trusted Windows account. Subjects organize notes within a single library. Export writes unencrypted text to Downloads, which may be synced by the operating system. Removing notes does not remove prior exports. SQLite content is plain local text. Anyone with the account's file access can read it. No user authentication, secure erasure or at-rest encryption is claimed.
 
 The desktop app uses local IPC and parameterized writes. It does not start the old Flask server. Keep the development server on loopback. Restrict window capabilities and production network policy. Test the packaged webview separately from Vite. Do not expose arbitrary path, shell, SQL or remote URL commands.
 

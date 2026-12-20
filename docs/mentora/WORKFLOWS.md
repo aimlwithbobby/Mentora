@@ -1,6 +1,6 @@
 # Mentora • Student workflows
 
-**Available in the foundation** Open Notebook → type an idea → save → read recent notes. Native storage is intended to persist across launches. Browser previews are temporary. The workflows below are planned.
+**Available on Day 2** Choose a subject → write, edit or search notes → export the full subject or confirm removal. Selection and layout persist on desktop. The [notebook guide](DAY_2.md) covers these actions. The following document and AI workflows are planned.
 
 ## 1 • From installer to first lesson
 
