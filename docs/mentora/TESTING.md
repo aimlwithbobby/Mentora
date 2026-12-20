@@ -1,6 +1,6 @@
 # Mentora • Verification and release gates
 
-Run the [Day 2 checks](DEVELOPMENT_SETUP.md) on every foundation change. Use disposable libraries, generated documents and a temporary profile. Never measure with a student's private textbook or erase real data. Record PASS, FAIL or UNTESTED for every applicable check. See [Day 2](DAY_2.md) for executed checks. P1 requires finding the oldest of 25 notes after restart, verifying edits and filtered export across pages, testing cancellation and checking deletion after another restart. Test migration rollback in a disposable database. The release matrix below remains open.
+Run the [Day 3 checks](DEVELOPMENT_SETUP.md) on every foundation change. Use disposable libraries, generated documents and a temporary profile. Never measure with a student's private textbook or erase real data. Record PASS, FAIL or UNTESTED for every applicable check. See [Day 3](phases/phase-01-foundation/day-03-document-library.md) for the current scope and [Day 2](phases/phase-01-foundation/day-02-subjects-and-notes.md) for executed checks. P1 requires finding the oldest of 25 notes after restart, verifying edits and filtered export across pages, testing cancellation and checking deletion after another restart. Test migration rollback in a disposable database. The release matrix below remains open.
 
 ## Small reproducible fixture
 
@@ -59,3 +59,7 @@ Run disconnected with synthetic fixtures. All cases are pending until implemente
 | Source selection | Clear all sources in each document-aware mode. | Prompt for sources without silently switching to General AI. |
 | Isolation | Switch Documents → General AI → Hybrid with B only. Restart and inspect history. | No A text leaks into later prompts or cached replies. Original mode labels and citations survive. |
 | Missing model | Unload the model and prevent loading. Try all three modes. | Offer local setup or passage search as appropriate. No fabricated answer or network call. |
+
+## P2 regression fixtures
+
+Use the generated PDF, locked PDF, blank PDF and DOCX files in desktop/src-tauri/fixtures. The two-page PDF must resolve Orchid to page 2 and the DOCX to paragraph 2. The Markdown fixture begins with a heading and blank line so the matching passage starts on line 3. The native test supplies TXT under a Hindi filename and a large transient file for cancellation. Verify repeated deletion with the external-content FTS integrity check. The wider release matrix remains open.

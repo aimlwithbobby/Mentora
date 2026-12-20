@@ -10,7 +10,7 @@ That’s what I’m building Mentora for. The engineering challenge is getting t
 
 I'm building Mentora solo right now, and I'd love your help. Whether you're reporting a bug, improving the docs, or writing your first lines of Rust, you're welcome here. [Find a first contribution](#find-a-first-contribution).
 
-> **Day 1 · Working Windows notebook.** The desktop app saves notes locally and reopens them after a restart. AI chat, textbook search, and citations are on the roadmap. There’s no installer yet.
+> **Day 3 · Offline document search on Windows.** Import a chapter, search it and jump to the passage without downloading an AI model. AI chat and an installer are still on the roadmap.
 
 ## Try the notebook
 
@@ -34,7 +34,7 @@ For persistent notes, follow the [Windows setup guide](docs/mentora/DEVELOPMENT_
 npm.cmd run tauri dev
 ```
 
-Save a sample note, close Mentora, and launch it again. The notebook shows the latest 20 entries. Day 1 has no edit or delete controls, so use sample text. The SQLite database is local and unencrypted.
+Choose a subject, save a note, then open **Documents → Import document**. Try a text PDF, DOCX, Markdown or UTF-8 TXT file up to 16 MiB. Search for a phrase and choose **View source** to read the matching passage. The desktop library stores notes and extracted text locally in unencrypted SQLite. See [formats and limits](docs/mentora/phases/phase-01-foundation/day-03-document-library.md).
 
 ## Find a first contribution
 
@@ -66,9 +66,9 @@ In your pull request, describe what changed for the student, list the checks you
 
 ## From notebook to offline tutor
 
-The first milestone connects **Svelte 5 and TypeScript** to **Rust** through **Tauri 2**. Rust writes notes to **SQLite**. You can trace a save from the [editor](desktop/src/routes/+page.svelte) through the [Rust commands](desktop/src-tauri/src/lib.rs) to the [schema](desktop/src-tauri/migrations/001.sql).
+The first milestone connects **Svelte 5 and TypeScript** to **Rust** through **Tauri 2**. Rust writes notes to **SQLite**. You can trace a save from the [editor](desktop/src/routes/+page.svelte) through the [Rust commands](desktop/src-tauri/src/lib.rs) to the [schema](docs/mentora/DATABASE.md).
 
-Next come subject workspaces and search. Students should be able to find a useful passage even when their laptop can’t run a language model. For devices that can, the plan is to recommend a model based on available memory and a short local speed test.
+The current library uses SQLite FTS5 for subject-wide and single-file keyword search. Next we plan to recommend a local AI model based on available memory and a short speed test. Search will keep working without one.
 
 | Planned mode | What a student can ask |
 |---|---|
@@ -78,4 +78,18 @@ Next come subject workspaces and search. Students should be able to find a usefu
 
 I’m starting with Windows. My goal is to bring Mentora to **Linux, macOS, Android, iOS, and iPadOS** too.
 
-[Architecture](docs/mentora/ARCHITECTURE.md) · [SQLite storage](docs/mentora/DATABASE.md) · [AI design](docs/mentora/AI_ENGINE.md) · [Privacy](docs/mentora/SECURITY.md) · [Day 1 test results](docs/mentora/DAY_1.md)
+[Architecture](docs/mentora/ARCHITECTURE.md) · [SQLite storage](docs/mentora/DATABASE.md) · [AI design](docs/mentora/AI_ENGINE.md) · [Privacy](docs/mentora/SECURITY.md) · [Day 3 test results](docs/mentora/phases/phase-01-foundation/day-03-document-library.md)
+
+## What we’ve built so far
+
+### Phase 1 — Foundation
+
+| Day | What you can do in the Windows app |
+|---|---|
+| [01 · Desktop foundation](docs/mentora/phases/phase-01-foundation/day-01-desktop-foundation.md) | Save a note locally and reopen it after restarting Mentora. |
+| [02 · Subjects and notes](docs/mentora/phases/phase-01-foundation/day-02-subjects-and-notes.md) | Organize notes by subject, search and edit them, or export a subject as plain text. |
+| [03 · Document library](docs/mentora/phases/phase-01-foundation/day-03-document-library.md) | Search text PDFs, DOCX, TXT and Markdown files offline. Open a result at the matching page, paragraph or line. |
+
+**Up next** — Detect available hardware and recommend a local AI model. Students will be able to skip setup and keep using notes and search.
+
+[Development history](docs/mentora/phases/README.md) · [Full roadmap](docs/mentora/PHASES.md)

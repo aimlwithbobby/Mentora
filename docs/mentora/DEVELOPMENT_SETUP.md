@@ -22,9 +22,9 @@ For browser-only development use npm.cmd run dev instead and open the loopback U
 
 The setup script selects the D-drive toolchain when present and limits Cargo to one job for the current shell. If PowerShell blocks local scripts, use a developer shell with CARGO_HOME and RUSTUP_HOME set to the D-drive cargo and rustup directories and add the cargo bin folder to that shell's PATH. Avoid system-wide execution policy changes. If link.exe is missing, verify the C++ workload and SDK installation and reopen the terminal. Keep models unloaded while compiling on 8 GB.
 
-## Repeat the Day 2 tests
+## Repeat the Day 3 tests
 
-Run these in desktop/ after setup with the dev server stopped. The preview test uses installed Microsoft Edge. Use only a trusted development machine for the native test. It uses an isolated app identity and a temporary WebView2 debugging port. It uses three launches, removes its test subject on success and leaves a synthetic text export in the smoke profile. Never point tests at personal data. Rebuild the normal executable after testing even if the smoke test fails.
+Run these in desktop/ after setup with the dev server stopped. The preview test uses installed Microsoft Edge. Use only a trusted development machine for the native test. It uses an isolated app identity and a temporary WebView2 debugging port. Run cargo test --locked --lib from src-tauri first. The native test sets the WebView offline after launch and exercises generated documents, search, cancellation and removal. It uses three launches, removes its test subject on success and leaves a synthetic text export in the smoke profile. Never point tests at personal data. Rebuild the normal executable after testing even if the smoke test fails.
 
 ~~~powershell
 npm.cmd test
