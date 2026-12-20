@@ -1,3 +1,4 @@
+mod documents;
 mod notebook;
 
 use notebook::{Action, View};
@@ -52,7 +53,11 @@ fn workspace(
 pub fn run() {
     tauri::Builder::default()
         .manage(Library::default())
-        .invoke_handler(tauri::generate_handler![workspace])
+        .invoke_handler(tauri::generate_handler![
+            workspace,
+            documents::import_document,
+            documents::documents
+        ])
         .run(tauri::generate_context!())
         .expect("Mentora could not start");
 }

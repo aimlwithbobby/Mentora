@@ -30,7 +30,7 @@ pub fn initialize(db: &mut Connection) -> Result<()> {
         db.execute_batch(include_str!("../migrations/001.sql"))
             .checked()?;
     }
-    if version > 2 || version < 0 {
+    if version > 3 || version < 0 {
         return Err("Unsupported notebook version. Check your Mentora version.".into());
     }
     if version < 2 {
@@ -41,6 +41,7 @@ pub fn initialize(db: &mut Connection) -> Result<()> {
             .checked()?;
         tx.commit().checked()?;
     }
+    crate::documents::initialize(db, version)?;
     db.create_scalar_function(
         "fold",
         1,
