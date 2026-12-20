@@ -4,13 +4,13 @@
 
 Start in [desktop](../../desktop/README.md). Build against isolated synthetic fixtures. Keep personal notes and model files outside Git.
 
-## Day 1
+## Day 2 • Subject workspaces
 
-The first useful loop is writing a study note. The native path uses SQLite and the browser preview is temporary. AI, file import and search are later milestones. Version 0.1.0 identifies a development build of Mentora.
+The desktop notebook supports subjects, persistent selection and layout, note editing, deletion, search, pagination and subject export. The preview is temporary. P2 adds document search. AI remains planned.
 
 | Goal | Read |
 |---|---|
-| Resume work | [Phase gates](PHASES.md), [coding prompt](IMPLEMENTATION_PROMPT.md), [Day 1 status](DAY_1.md) |
+| Resume work | [Phase gates](PHASES.md), [coding prompt](IMPLEMENTATION_PROMPT.md), [Day 2 status](DAY_2.md), [Day 1 status](DAY_1.md) |
 | Get the build running | [Development setup](DEVELOPMENT_SETUP.md), [project map](PROJECT_STRUCTURE.md) |
 | Understand design decisions | [Stack](TECH_STACK.md), [architecture](ARCHITECTURE.md), [database](DATABASE.md) |
 | Design student experiences | [Product brief](ORIGINAL_BRIEF.md), [workflows](WORKFLOWS.md), [interface](UI_UX.md) |

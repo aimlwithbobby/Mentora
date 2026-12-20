@@ -11,7 +11,7 @@
 | Native gate | Build Tools installed. Rust schema test passed. Isolated WebView2 save and process restart passed. |
 | Scope | No AI runtime, import, search or installer release yet |
 
-The normal debug executable was rebuilt after the hidden test. Next gate is P1. Use synthetic notes until edit, delete and export exist. See [setup](DEVELOPMENT_SETUP.md).
+The normal debug executable was rebuilt after the hidden test. P1 subsequently passed. See [Day 2](DAY_2.md) for current behavior. See [setup](DEVELOPMENT_SETUP.md).
 
 ## Verification log
 

@@ -1,6 +1,6 @@
 # Mentora • Local tutor contract
 
-No model is loaded on Day 1. The app must remain useful while the engine is absent.
+The Day 2 notebook operates without a model. The app must remain useful while the engine is absent.
 
 ## Phase 4 • Three offline answer modes
 
