@@ -1,6 +1,6 @@
 # Mentora • Day 2 • Personal notebook
 
-A subject is the boundary for creating, reading, searching, editing, exporting and removing notes. The current desktop release is a development build for one Windows account. The three planned tutor modes remain in [Phase 4](AI_ENGINE.md).
+A subject is the boundary for creating, reading, searching, editing, exporting and removing notes. The current desktop release is a development build for one Windows account. The three planned tutor modes remain in [gate P4](../../AI_ENGINE.md).
 
 ## Try the workspace
 
@@ -16,7 +16,7 @@ A subject is the boundary for creating, reading, searching, editing, exporting a
 
 Unsaved drafts are temporary. Closing the app loses them. Exported text files remain after deletion and are not encrypted. A plain-text export is not a restorable database backup. Use one running desktop instance at a time. This build does not merge simultaneous edits. The browser preview loses all workspace data on reload.
 
-See [schema](DATABASE.md), [setup](DEVELOPMENT_SETUP.md) and [tests](TESTING.md).
+See [schema](../../DATABASE.md), [setup](../../DEVELOPMENT_SETUP.md) and [tests](../../TESTING.md).
 
 ## Evidence • P1 passed on the Windows 11 reference machine
 
@@ -28,4 +28,4 @@ See [schema](DATABASE.md), [setup](DEVELOPMENT_SETUP.md) and [tests](TESTING.md)
 | Isolated WebView2 | Passed on three launches. Created and renamed a subject, saved 25 notes using UI and IPC, paginated, searched, edited, verified an export with an active filter, deleted a note, restarted and removed the test subject |
 | Tauri debug build | Isolated and regular builds passed. Normal Mentora.exe rebuilt last |
 
-The browser assertion was updated to target note text separately from actions and dates. The real user database was never used for tests. Read-only disk failure, physical power loss, assistive technology, multiple simultaneous sessions and a signed installer were not tested. Next gate is P2, a searchable document library without AI.
+The browser assertion was updated to target note text separately from actions and dates. The real user database was never used for tests. Read-only disk failure, physical power loss, assistive technology, multiple simultaneous sessions and a signed installer were not tested. The subsequent [Day 3 milestone](day-03-document-library.md) added a searchable document library without AI.

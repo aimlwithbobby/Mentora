@@ -4,7 +4,7 @@ Open the repository root and give a coding assistant the instructions below.
 
 ---
 
-Build Mentora for students who may never have a reliable connection. Read docs/mentora/README.md, DAY_2.md and PHASES.md, then the linked specifications for the requested phase. Inspect current changes first. Report what is actually implemented. Default to the first incomplete gate unless the user specifies a different scope.
+Build Mentora for students who may never have a reliable connection. Read docs/mentora/README.md, the latest day record linked from docs/mentora/phases/README.md and docs/mentora/PHASES.md, then the linked specifications for the requested phase. Inspect current changes first. Report what is actually implemented. Default to the first incomplete gate unless the user specifies a different scope.
 
 Work in desktop/ and docs/mentora/. This is a new Tauri 2, Svelte 5, TypeScript, Tailwind and Rust application. Use temporary, isolated test directories. Preserve user edits. Never commit student files, system IDs or personal paths.
 

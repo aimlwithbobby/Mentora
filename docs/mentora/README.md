@@ -4,13 +4,15 @@
 
 Start in [desktop](../../desktop/README.md). Build against isolated synthetic fixtures. Keep personal notes and model files outside Git.
 
-## Day 2 • Subject workspaces
+[Development history by phase](phases/README.md)
 
-The desktop notebook supports subjects, persistent selection and layout, note editing, deletion, search, pagination and subject export. The preview is temporary. P2 adds document search. AI remains planned.
+## Day 3 • Document library
+
+The native workspace now supports notes, subject management, document indexing and keyword search. No AI model is required. The browser preview is temporary and supports notes only.
 
 | Goal | Read |
 |---|---|
-| Resume work | [Phase gates](PHASES.md), [coding prompt](IMPLEMENTATION_PROMPT.md), [Day 2 status](DAY_2.md), [Day 1 status](DAY_1.md) |
+| Resume work | [Phase gates](PHASES.md), [coding prompt](IMPLEMENTATION_PROMPT.md), [Day 3 status](phases/phase-01-foundation/day-03-document-library.md), [Day 2 status](phases/phase-01-foundation/day-02-subjects-and-notes.md), [Day 1 status](phases/phase-01-foundation/day-01-desktop-foundation.md) |
 | Get the build running | [Development setup](DEVELOPMENT_SETUP.md), [project map](PROJECT_STRUCTURE.md) |
 | Understand design decisions | [Stack](TECH_STACK.md), [architecture](ARCHITECTURE.md), [database](DATABASE.md) |
 | Design student experiences | [Product brief](ORIGINAL_BRIEF.md), [workflows](WORKFLOWS.md), [interface](UI_UX.md) |
