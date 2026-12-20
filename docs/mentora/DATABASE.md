@@ -1,13 +1,25 @@
-# Mentora • Storage contract
+# Mentora • Notebook storage
 
-The [first migration](../../desktop/src-tauri/migrations/001.sql) creates notes in study.sqlite3 inside Tauri's application-local data directory for org.mentora.desktop. This is an independent single-user development library. Browser preview uses volatile component state.
+The Windows desktop app opens study.sqlite3 under the application-local directory for org.mentora.desktop. The browser preview is memory-only. The isolated smoke app has its own identity and data directory.
 
-| Field | Meaning |
+## Version 2
+
+| Table | Responsibility and constraints |
 |---|---|
-| id | Integer primary key for ordering |
-| body | Bound text, trimmed by Rust, nonempty, at most 4,000 characters |
-| created_at | SQLite UTC insertion timestamp |
+| subjects | Stable integer ID, trimmed name of 1–60 characters and unique lowercase key |
+| notes | Stable integer ID, required subject_id, plain text up to 4,000 characters, created_at and updated_at in UTC |
+| settings | One row references the last selected subject and stores the compact list preference |
+| schema_migrations | Version ledger. Entry 1 records recognition of the old schema when version 2 is installed |
 
-Startup enables foreign keys, initializes version zero in a transaction and refuses unknown versions. A mutex guards one connection. The notebook returns the latest 20 entries. Older rows remain stored. Editing, erasure, pagination, export and encryption are not available yet. Use sample notes only.
+The [initial schema](../../desktop/src-tauri/migrations/001.sql) creates a first notebook. At first access [migration 002](../../desktop/src-tauri/migrations/002.sql) runs in an immediate transaction. It copies existing IDs, bodies and dates into General, initializes the edit timestamp from the creation date, then switches tables and sets user_version to 2. On failure the change rolls back. Newer versions are refused. After upgrading, use the Day 2 build. There is no downgrade utility.
 
-P1 adds workspaces and a default owner for existing Mentora notes in a transactional migration. P2 adds documents, revisioned chunks, FTS and cleanup jobs. See [architecture](ARCHITECTURE.md) for relationships. Never use a filename as the sole identity. Test interrupted migration, restart and invalid versions before distribution.
+## Invariants
+
+- Enable foreign keys on the managed connection. Settings prevent deletion of the active subject until a replacement is selected. The final subject cannot be removed.
+- Removing a subject checks its expected note count, changes selection and cascades deletion in one transaction. A mismatch rolls back. Edits and deletes constrain both subject and note ID.
+- The subject and descending ID index supports newest-created first. Editing does not move an entry. Search uses a literal lowercase substring within the current subject. Results arrive ten at a time. This is a scan within scope, not full-text or semantic search.
+- The native export streams all saved notes from one subject to a new UTF-8 text file. Names derive from ID and timestamp. Exports are independent files, outside the database lifecycle.
+
+## Future relationships
+
+P2 adds subjects → documents → revisioned chunks → search entries and optional embeddings, with durable cleanup jobs. P4 adds subject conversations → messages → evidence tied to source revisions and mode. Later study tools attach decks, cards, quizzes and attempts to subjects and learning progress to attempts and reviews. Keep the model catalog independent from student content. See [architecture](ARCHITECTURE.md) for the target design.

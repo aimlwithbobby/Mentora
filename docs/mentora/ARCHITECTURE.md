@@ -1,6 +1,6 @@
 # Mentora • Architecture
 
-Today the notebook calls save_note and recent_notes directly through Tauri IPC. SQLite is the only application database. The following diagram is the target design. No Flask or Ollama service is required.
+The notebook sends typed actions through the workspace IPC command. Rust validates scope, applies the action and reads a consistent result in a transaction. The response includes subjects, counts, preferences and one page of notes. See [storage](DATABASE.md). SQLite is the only application database. The following diagram is the target design. No Flask or Ollama service is required.
 
 ## Target component boundaries
 
