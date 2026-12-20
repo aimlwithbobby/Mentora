@@ -1,6 +1,6 @@
 # Mentora • Verification and release gates
 
-Run the [Day 1 checks](DEVELOPMENT_SETUP.md) on every foundation change. Use disposable libraries, generated documents and a temporary profile. Never measure with a student's private textbook or erase real data. Record PASS, FAIL or UNTESTED for every applicable check. See [Day 1](DAY_1.md) for executed checks. The release matrix below remains open.
+Run the [Day 2 checks](DEVELOPMENT_SETUP.md) on every foundation change. Use disposable libraries, generated documents and a temporary profile. Never measure with a student's private textbook or erase real data. Record PASS, FAIL or UNTESTED for every applicable check. See [Day 2](DAY_2.md) for executed checks. P1 requires finding the oldest of 25 notes after restart, verifying edits and filtered export across pages, testing cancellation and checking deletion after another restart. Test migration rollback in a disposable database. The release matrix below remains open.
 
 ## Small reproducible fixture
 
