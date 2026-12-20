@@ -2,6 +2,8 @@
   import { onMount, tick } from "svelte";
   import { native, request, type Action, type Note, type View } from "$lib/notebook";
   import "./study.css";
+  import Documents from "$lib/Documents.svelte";
+  let library = $state(false);
 
   type Mode = "create" | "rename" | "remove" | "delete" | "discard";
   let view = $state<View>();
@@ -112,6 +114,17 @@
     </div>
     <h1>{subject.name}</h1>
     {#if !native}<p class="hint">Preview notes disappear on reload. Use the desktop app to keep them.</p>{/if}
+    <div class="switch" role="group" aria-label="Workspace">
+      <button aria-pressed={!library} onclick={()=>library=false}>Notes</button>
+      <button aria-pressed={library} onclick={()=>library=true}>Documents</button>
+    </div>
+    {#if library}
+      {#if native}
+        {#key subject.id}<Documents subject={subject.id}/>{/key}
+      {:else}
+        <p class="empty">Open the Mentora desktop app to import and search documents locally.</p>
+      {/if}
+    {:else}
     <form class="composer" onsubmit={save}>
       <label for="note">{edit?"Edit note":"New note"}</label>
       <textarea bind:this={editor} id="note" bind:value={draft} disabled={busy} maxlength="4000" rows="3"
@@ -149,6 +162,8 @@
         <button disabled={busy || (view.page+1)*10>=view.total} onclick={()=>load(view!.page+1)}>Next</button>
       </div>
     {/if}
+    {/if}
+    {#if library && error}<p role="alert">{error}</p>{/if}
   </main>
 </div>
 {:else}
@@ -163,7 +178,7 @@
       <input id="subject" bind:value={name} maxlength="60" required disabled={busy}/>
       {#if mode==="create" && dirty}<p>Creating a new subject will discard your current draft.</p>{/if}
     {:else if mode==="remove"}
-      <p>Delete “{subject?.name}” and all {subject?.count} notes? This also clears your current draft. This cannot be undone.</p>
+      <p>Delete “{subject?.name}” and all {subject?.count} notes, including all imported documents for this subject? This also clears your current draft. This cannot be undone.</p>
     {:else if mode==="delete"}
       <p>Permanently delete this note?</p><blockquote>{target?.body.slice(0,100)}</blockquote>
     {:else}
