@@ -1,6 +1,6 @@
 # Mentora • Student workflows
 
-**Available on Day 2** Choose a subject → write, edit or search notes → export the full subject or confirm removal. Selection and layout persist on desktop. The [notebook guide](DAY_2.md) covers these actions. The following document and AI workflows are planned.
+**Available on Day 3** — [Organize notes](phases/phase-01-foundation/day-02-subjects-and-notes.md) and [search imported text](phases/phase-01-foundation/day-03-document-library.md). Onboarding, AI chat and model setup below are future workflows.
 
 ## 1 • From installer to first lesson
 
@@ -28,9 +28,9 @@ The installer handles prerequisites. Use the first launch for language, optional
 
 ## 2 • Import a chapter
 
-Choose subject and files → validate type, size and available space → stage a managed copy → hash and detect duplicates → extract by page or heading → split into bounded passages → commit text and FTS → show Search ready → optionally embed in batches.
+Choose a subject → Documents → Import document → validate and hash → parse locally → index in batches → Ready. Search all documents or choose Search file. View source opens the original page or paragraph text with passage navigation. See [supported formats](phases/phase-01-foundation/day-03-document-library.md).
 
-Show queued, parsing, searchable, enriching, ready, cancelled and failed states. Preserve locators for page, heading, slide, sheet or cell as applicable. Offer reuse for duplicates and a new revision for changed content. Never overwrite by filename. A scan without text should offer optional local OCR or explain why indexing stopped. Give actionable errors for password protection, corrupt files and insufficient disk.
+Cancel import removes pending work. Remove requires confirmation and clears indexed content without deleting the original. After failure remove the failed entry and retry. Import one file at a time. OCR and semantic embeddings are future features.
 
 ## 3 • Answer a question
 

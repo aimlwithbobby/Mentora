@@ -20,6 +20,28 @@ The [initial schema](../../desktop/src-tauri/migrations/001.sql) creates a first
 - The subject and descending ID index supports newest-created first. Editing does not move an entry. Search uses a literal lowercase substring within the current subject. Results arrive ten at a time. This is a scan within scope, not full-text or semantic search.
 - The native export streams all saved notes from one subject to a new UTF-8 text file. Names derive from ID and timestamp. Exports are independent files, outside the database lifecycle.
 
+## Version 3 • Documents
+
+[Migration 003](../../desktop/src-tauri/migrations/003.sql) adds the library transactionally after version 2. Keep using the newer app after upgrading. Note search still uses a literal substring. Document search uses FTS5.
+
+| Table | Contents |
+|---|---|
+| documents | Stable ID, subject, basename, SHA-256 digest, byte count, creation time, indexing status and error. Unique subject and digest pair. |
+| indexing_jobs | One durable marker per active import. Startup discards incomplete chunks and marks these documents failed. |
+| document_chunks | Document ID, zero-based ordinal, human-readable source locator and plain text. Unique document and ordinal pair. |
+| document_chunks_fts | External-content FTS5 index keyed by chunk ID, kept in sync by insert and delete triggers. Chunks are immutable. |
+
+Use a read-only connection to a test library for inspection. Resolve the subject and document ID, then bind both values to the query.
+
+~~~sql
+SELECT d.name, c.ordinal, c.locator, c.body
+FROM documents AS d JOIN document_chunks AS c ON c.document_id = d.id
+WHERE d.subject_id = ? AND d.id = ? AND d.status = 'ready'
+ORDER BY c.ordinal;
+~~~
+
+Subjects own documents. Deletion cascades to chunks and jobs and the triggers remove search entries. No managed copy, embeddings or original paths are stored. This build has no document revision tracking.
+
 ## Future relationships
 
-P2 adds subjects → documents → revisioned chunks → search entries and optional embeddings, with durable cleanup jobs. P4 adds subject conversations → messages → evidence tied to source revisions and mode. Later study tools attach decks, cards, quizzes and attempts to subjects and learning progress to attempts and reviews. Keep the model catalog independent from student content. See [architecture](ARCHITECTURE.md) for the target design.
+P4 adds subject conversations → messages → evidence tied to source revisions and mode. Later study tools attach decks, cards, quizzes and attempts to subjects and learning progress to attempts and reviews. Keep the model catalog independent from student content. See [architecture](ARCHITECTURE.md) for the target design.

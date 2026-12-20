@@ -9,3 +9,7 @@ The sidebar shows subjects and counts. Below 701px the navigation becomes a hori
 ## P4 • Answer selector
 
 Place General AI, Documents and Hybrid beside the composer as a keyboard-accessible single-choice group. Show the active mode in text, selected source count when applicable and a mode label on each answer. General AI must show that attachments are excluded. Offer source selection when needed. Keep Hybrid sections visually distinct and announce their headings to screen readers. Switching modes affects the next question only. Never relabel earlier answers.
+
+## Day 3 • Documents
+
+Notes and Documents share the active subject. Switching tabs retains a note draft. The file list shows byte size, passage count, indexing state and actions. Search results open an extracted-text reader with source location and passage navigation. Original formatting is not reproduced. Cancellation and permanent removal are separate actions. The browser preview explains the desktop requirement.

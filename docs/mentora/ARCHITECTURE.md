@@ -2,6 +2,12 @@
 
 The notebook sends typed actions through the workspace IPC command. Rust validates scope, applies the action and reads a consistent result in a transaction. The response includes subjects, counts, preferences and one page of notes. See [storage](DATABASE.md). SQLite is the only application database. The following diagram is the target design. No Flask or Ollama service is required.
 
+## Day 3 data path
+
+The desktop picker sends a binary envelope containing subject ID, UTF-8 basename length, basename and bytes. Rust checks the active subject and file limits, hashes the bytes and inserts a document and job together. A single background worker extracts text and indexes batches of 64 passages. A pending job must still exist in each write transaction. Searches join active-subject, ready documents only. Cancellation and removal delete the parent row. Late writes cannot restore a cancelled document.
+
+Search terms are quoted as literal FTS terms and combined with AND. Single-file and subject-wide searches return up to 50 ranked snippets. Preview retrieves one source passage at a time. The design below includes future features such as managed copies, vectors and inference.
+
 ## Target component boundaries
 
 ~~~mermaid
